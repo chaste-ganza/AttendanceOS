@@ -1457,6 +1457,8 @@ def api_delete_session(session_id: int):
       - SCHEDULED, OPEN, or CLOSED sessions with no attendance can be deleted.
     """
     from database import get_connection
+import utils.transport
+import utils.session
     conn = get_connection()
     try:
         row = conn.execute(
